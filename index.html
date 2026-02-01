@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            background-color: #ffe6f2; /* Light pink background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 80%;
+            max-width: 400px;
+        }
+        h1 { color: #d63384; margin-bottom: 30px; }
+        .buttons { display: flex; justify-content: space-around; position: relative; height: 50px; }
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #yesBtn { background-color: #ff4d94; color: white; }
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #333;
+            position: absolute;
+            left: 60%; /* Starting position */
+        }
+        img { width: 100%; border-radius: 10px; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="content">
+            <h1 id="question">Ahad Adin Khan, will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+        <div id="success" style="display:none;">
+            <h1 style="color: #ff4d94;">YAY! 🎉</h1>
+            <img id="celebrationImg" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExazJ0YWdmNWZpbzI5emhpZ2g5aW5rNDRiYzhmb3pyMGNnMWRyMzg0bCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/nNfRs2Unc5VxI3VnQB/giphy.gif" style="display:block;">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const content = document.getElementById('content');
+        const success = document.getElementById('success');
+
+        // This makes the "No" button run away!
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.position = 'fixed';
+        });
+
+        // What happens when he finally clicks Yes
+        yesBtn.addEventListener('click', () => {
+            content.style.display = 'none';
+            success.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
